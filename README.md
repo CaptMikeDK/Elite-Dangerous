@@ -2,6 +2,7 @@
 
 EDCombatTally adds two optional in-game overlays to Elite Dangerous through [EDMarket Connector](https://github.com/EDCD/EDMarketConnector) and [EDMCModernOverlay](https://github.com/rubbernuke/EDMCModernOverlay): a live combat tally and a Horizons materials checklist. It reads EDMC's status and journal, so it never modifies game files. Both overlays start hidden; press `Ctrl+C` or `Ctrl+M` while Elite has focus, or board your ship to see a 20-second reminder.
 
+![EDCombatTally overlay example](overlay-example.png)
 
 ## What it shows
 
@@ -48,6 +49,28 @@ Combos are configurable in `settings.ini`. They are polled passively while Elite
 5. Launch Elite in Windowed or Borderless mode. Press `Ctrl+C` for the combat tally or `Ctrl+M` for the materials box. Boarding a ship shows the hotkey reminder for 20 seconds.
 
 To update later, close EDMC, replace the `EDCombatTally` folder, then reopen EDMC. Edits to `settings.ini` apply within about 5 seconds; edits to `load.py` require a full EDMC restart.
+
+## Eurocaps font
+
+Eurocaps is the angular Elite-style cockpit font used by this overlay's text. It is a **global EDMCModernOverlay font**, not a file that belongs inside `EDCombatTally`.
+
+Your EDMCModernOverlay installation may already include it here:
+
+```text
+%LOCALAPPDATA%\EDMarketConnector\plugins\EDMCModernOverlay\overlay_client\fonts\Eurocaps.ttf
+```
+
+If that file is missing after installing or updating Modern Overlay:
+
+1. Close EDMC.
+2. Get a `Eurocaps.ttf` / `EUROCAPS.TTF` font file. Keep a copy from any older working EDMCModernOverlay folder if you have one; otherwise download the free "Euro Caps" font from a font source such as <https://www.fonts4free.net/euro-caps-font.html>.
+3. Copy or rename the file to exactly `Eurocaps.ttf` in the folder above. On Linux, the filename must match that exact capitalisation.
+4. In the same `fonts` folder, create or edit `preferred_fonts.txt` so it contains:
+   ```text
+   # Use Elite Dangerous' cockpit font (Eurocaps) for overlay text.
+   Eurocaps.ttf
+   ```
+5. Restart EDMC and the overlay client. If the text still looks like a default Windows font, check that the file is directly in the `fonts` folder, is named `Eurocaps.ttf` (not `Eurocaps.ttf.ttf`), and that no stale `overlay_client` processes are running.
 
 ## Settings
 
@@ -112,7 +135,7 @@ Files live beside `load.py`:
 
 ## Notes
 
-- Eurocaps is set globally in `EDMCModernOverlay\overlay_client\fonts\preferred_fonts.txt`; recreate that file with `Eurocaps.ttf` if you reinstall the overlay plugin.
+- If overlay text loses the Elite-style look after an update, see **Eurocaps font** above.
 - If nothing appears, press `Ctrl+C` or `Ctrl+M`, or board your ship to see the reminder. Ghosted/doubled text usually means stale `overlay_client` processes are still running.
 - `Merits here` is an estimate from your pledged power and the current system's Powerplay state, not a running total of merits earned there: friendly systems are reinforcements (usually `-`), systems you are acquiring are `+`, enemy systems are `-` because merit activities there do not benefit you, and net undermining flips a friendly system to `+` via the defence bonus. `+ethos` appears for powers whose Combat ethos also gives a +50% bounty bonus; Li Yong-Rui uses Finance, so his systems do not get it.
 - Update `[powerplay] top25_merits` when the leaderboard cutoff moves.
