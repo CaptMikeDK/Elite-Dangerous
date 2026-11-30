@@ -44,7 +44,8 @@ border_color = #60a05200
 
 Your active file uses tally `opacity = 30` / `text_opacity = 70` and materials `opacity = 70` / `text_opacity = 50` / `low_threshold = 20`. The file also has `[monitor]`, `[position]` and `[powerplay]` sections; legacy `[hotkey]` and `[box]` values remain fallbacks for the tally.
 
-<img width="375" height="424" alt="image" src="https://github.com/user-attachments/assets/c4e71d52-2dea-4a74-adfa-8319b3e3edc9" />
+<img width="333" height="412" alt="image" src="https://github.com/user-attachments/assets/3abfd75c-aebf-4966-b5ac-d9e9eb339f99" />
+
 
 ## Data and notes
 
