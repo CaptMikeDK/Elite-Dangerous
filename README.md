@@ -2,7 +2,6 @@
 
 EDCombatTally adds two optional in-game overlays to Elite Dangerous through [EDMarket Connector](https://github.com/EDCD/EDMarketConnector) and [EDMCModernOverlay](https://github.com/rubbernuke/EDMCModernOverlay): a live combat tally and a Horizons materials checklist. It reads EDMC's status and journal, so it never modifies game files. Both overlays start hidden; press `Ctrl+C` or `Ctrl+M` while Elite has focus, or board your ship to see a 20-second reminder.
 
-![EDCombatTally overlay example](overlay-example.png)
 
 ## What it shows
 
