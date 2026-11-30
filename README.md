@@ -44,6 +44,8 @@ border_color = #60a05200
 
 Your active file uses tally `opacity = 30` / `text_opacity = 70` and materials `opacity = 70` / `text_opacity = 50` / `low_threshold = 20`. The file also has `[monitor]`, `[position]` and `[powerplay]` sections; legacy `[hotkey]` and `[box]` values remain fallbacks for the tally.
 
+<img width="375" height="424" alt="image" src="https://github.com/user-attachments/assets/c4e71d52-2dea-4a74-adfa-8319b3e3edc9" />
+
 ## Data and notes
 
 State is saved in the plugin folder: `tally.json`, `claims.json`, `missions.json`, `powerplay.json` and `materials.json`. Material counts come from the login `Materials` event and stay current through pickup, discard and crafting events. Alpha colours and Eurocaps font require EDMCModernOverlay (`overlay_client/fonts/preferred_fonts.txt`). If nothing appears, press a hotkey or board your ship; doubled text usually means stale `overlay_client` processes.
