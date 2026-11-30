@@ -1,7 +1,8 @@
 # EDCombatTally
 
-An [EDMarket Connector](https://github.com/EDCD/EDMarketConnector) plugin that draws a live combat tally and a Horizons materials checklist over Elite Dangerous using [EDMCModernOverlay](https://github.com/rubbernuke/EDMCModernOverlay).
+EDCombatTally adds two optional in-game overlays to Elite Dangerous through [EDMarket Connector](https://github.com/EDCD/EDMarketConnector) and [EDMCModernOverlay](https://github.com/rubbernuke/EDMCModernOverlay): a live combat tally and a Horizons materials checklist. It reads EDMC's status and journal, so it never modifies game files. Both overlays start hidden; press `Ctrl+C` or `Ctrl+M` while Elite has focus, or board your ship to see a 20-second reminder.
 
+![EDCombatTally overlay example](overlay-example.png)
 
 ## What it shows
 
@@ -20,8 +21,6 @@ Power status: Reinforce (Li Yong-Rui Stronghold)
 Merits here: + (Defence for Li Yong-Rui)
 ```
 
-Both overlays start hidden. Boarding a ship briefly shows a centre box with the two hotkeys.
-
 ## Hotkeys
 
 | Combo | Overlay |
@@ -31,13 +30,25 @@ Both overlays start hidden. Boarding a ship briefly shows a centre box with the 
 
 Combos are configurable in `settings.ini`. They are polled passively while Elite has focus: no global hook is installed and no key press is swallowed, so `Ctrl+C` still copies normally elsewhere. Identical combos toggle their overlays together.
 
+## Requirements
+
+- [EDMarket Connector](https://github.com/EDCD/EDMarketConnector) installed and able to read your Elite journal.
+- [EDMCModernOverlay](https://github.com/rubbernuke/EDMCModernOverlay) installed and enabled in EDMC. The older EDMCOverlay client still draws text, but alpha colours and the Eurocaps font need Modern Overlay.
+- Elite Dangerous running in **Windowed** or **Borderless** mode. Overlays cannot draw over fullscreen-exclusive mode.
+
 ## Install
 
-1. Copy this `EDCombatTally` folder into `%LOCALAPPDATA%\EDMarketConnector\plugins\`.
-2. Install and enable EDMCModernOverlay. The legacy EDMCOverlay client also works, but alpha colours and the Eurocaps font require Modern Overlay.
-3. Restart EDMC, then run Elite in Windowed or Borderless mode. Overlays cannot draw over fullscreen-exclusive mode.
+1. **Close EDMC** before copying plugin files.
+2. Install EDMCModernOverlay by copying its plugin folder into `%LOCALAPPDATA%\EDMarketConnector\plugins\`. Start EDMC once, open **File → Settings → Plugins**, tick **EDMCModernOverlay**, and restart EDMC.
+3. Copy this entire `EDCombatTally` folder into the same plugins directory. You should end up with:
+   ```text
+   %LOCALAPPDATA%\EDMarketConnector\plugins\EDCombatTally\load.py
+   %LOCALAPPDATA%\EDMarketConnector\plugins\EDCombatTally\settings.ini
+   ```
+4. Start EDMC again. In **File → Settings → Plugins**, tick **EDCombatTally** if it is not already enabled, then restart EDMC.
+5. Launch Elite in Windowed or Borderless mode. Press `Ctrl+C` for the combat tally or `Ctrl+M` for the materials box. Boarding a ship shows the hotkey reminder for 20 seconds.
 
-`settings.ini` edits reload within about 5 seconds. Changes to `load.py` require an EDMC restart.
+To update later, close EDMC, replace the `EDCombatTally` folder, then reopen EDMC. Edits to `settings.ini` apply within about 5 seconds; edits to `load.py` require a full EDMC restart.
 
 ## Settings
 
