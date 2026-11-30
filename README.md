@@ -1,25 +1,39 @@
 # EDCombatTally
 
-A live in-game overlay for Elite Dangerous via [EDMCModernOverlay](https://github.com/rubbernuke/EDMCModernOverlay): combat tally, Horizons materials running low, contracts, vouchers and Powerplay progress.
+An [EDMarket Connector](https://github.com/EDCD/EDMarketConnector) plugin that draws a live combat tally and a Horizons materials checklist over Elite Dangerous using [EDMCModernOverlay](https://github.com/rubbernuke/EDMCModernOverlay).
 
 ![EDCombatTally overlay example](overlay-example.png)
 
-## Features
+## What it shows
 
-- **Combat tally** — kills, credits, Powerplay merits, per-hour rates, combat rank, massacre contracts and unsold vouchers. `Kills`, `Earned` and `Merits` are highlighted; combat rank sits above `Kills`.
-- **Horizons materials box** — centred `Ctrl+M` panel listing Raw/Manufactured/Encoded materials below a threshold, with type and unit totals.
-- **Independent hotkeys** — `Ctrl+C` toggles the tally, `Ctrl+M` toggles the materials box. Both start hidden; boarding a ship shows a 20-second reminder. Toggles work only while Elite is focused, with no global hook and no swallowed keys.
-- **Session handling** — `Undocked`, a live `Shutdown` or a status-line click resets kills/credits/merits. The timer runs only while hardpoints are deployed.
+- **Combat tally** — kills, credits earned from bounties and combat bonds, Powerplay merits, and per-hour rates. `Kills`, `Earned` and `Merits` use white text over coloured strips.
+- **Combat rank** — current rank and progress to the next rank, in soft light blue directly above `Kills`.
+- **Contracts and vouchers** — one line per active massacre faction with kills still needed, plus unsold bounty/bond voucher count and value.
+- **Powerplay** — session merits, cycle merits since the Thursday 07:00 UTC reset, rank, next-rank gap and Li Yong-Rui top-10% distance.
+- **Horizons materials** — a separate centred box listing Raw/Manufactured/Encoded materials below a configurable threshold, with type and unit totals. Rows under 4 units use the soft-red `Kills` colour.
+
+Both overlays start hidden. Boarding a ship briefly shows a centre box with the two hotkeys.
+
+## Hotkeys
+
+| Combo | Overlay |
+| --- | --- |
+| `Ctrl+C` | Combat tally |
+| `Ctrl+M` | Horizons materials box |
+
+Combos are configurable in `settings.ini`. They are polled passively while Elite has focus: no global hook is installed and no key press is swallowed, so `Ctrl+C` still copies normally elsewhere. Identical combos toggle their overlays together.
 
 ## Install
 
-1. Copy the `EDCombatTally` folder into `%LOCALAPPDATA%\EDMarketConnector\plugins\`.
-2. Install/enable EDMCModernOverlay and run Elite in Windowed or Borderless mode.
-3. Restart EDMC. `settings.ini` reloads in ~5 seconds; `load.py` edits need a restart.
+1. Copy this `EDCombatTally` folder into `%LOCALAPPDATA%\EDMarketConnector\plugins\`.
+2. Install and enable EDMCModernOverlay. The legacy EDMCOverlay client also works, but alpha colours and the Eurocaps font require Modern Overlay.
+3. Restart EDMC, then run Elite in Windowed or Borderless mode. Overlays cannot draw over fullscreen-exclusive mode.
+
+`settings.ini` edits reload within about 5 seconds. Changes to `load.py` require an EDMC restart.
 
 ## Settings
 
-Edit `settings.ini` next to `load.py`. Defaults:
+Defaults are built into `load.py`; `settings.ini` overrides them. Missing or invalid values fall back to defaults.
 
 ```ini
 [tally]
@@ -35,18 +49,51 @@ opacity = 80
 text_opacity = 60
 low_threshold = 30
 
+[monitor]
+width = 2560
+height = 1440
+
+[position]
+horizontal = left
+vertical = center
+margin_x = 24
+margin_y = 0
+
 [box]
+text_opacity = 60
+border_color = #60a05200
+border_thickness = 1
 width = 320
 line_height = 18
 padding = 8
-border_color = #60a05200
+
+[powerplay]
+top10_merits = 951695
 ```
 
-Your active file uses tally `opacity = 30` / `text_opacity = 70` and materials `opacity = 70` / `text_opacity = 50` / `low_threshold = 20`. The file also has `[monitor]`, `[position]` and `[powerplay]` sections; legacy `[hotkey]` and `[box]` values remain fallbacks for the tally.
+Your active file uses tally `opacity = 30` / `text_opacity = 70`, materials `opacity = 70` / `text_opacity = 50` / `low_threshold = 20`, and `[box] text_opacity = 50`. `opacity` is the panel's black background alpha; `text_opacity` sets the text alpha for that overlay. Legacy `[hotkey]` and `[box]` values remain fallbacks for the tally.
 
-<img width="333" height="412" alt="image" src="https://github.com/user-attachments/assets/3abfd75c-aebf-4966-b5ac-d9e9eb339f99" />
+## Session rules
 
+- `Undocked`, a live `Shutdown`, or a click on the EDMC status line resets kills, credits, merits and the timer. Replayed old shutdowns are ignored.
+- The timer starts when hardpoints deploy and pauses when they are stored, so rates reflect active combat time.
+- Claims, contracts and Powerplay data are never cleared by a tally reset.
+- Material counts come from the login `Materials` event and stay current through pickup, discard, synthesis and engineering events.
 
-## Data and notes
+## Saved data
 
-State is saved in the plugin folder: `tally.json`, `claims.json`, `missions.json`, `powerplay.json` and `materials.json`. Material counts come from the login `Materials` event and stay current through pickup, discard and crafting events. Alpha colours and Eurocaps font require EDMCModernOverlay (`overlay_client/fonts/preferred_fonts.txt`). If nothing appears, press a hotkey or board your ship; doubled text usually means stale `overlay_client` processes.
+Files live beside `load.py`:
+
+| File | Contents |
+| --- | --- |
+| `tally.json` | Session kills/credits/merits and accumulated active time |
+| `claims.json` | Unredeemed bounty/bond voucher amounts |
+| `missions.json` | Active massacre contracts |
+| `powerplay.json` | Power, rank, merits and weekly baseline |
+| `materials.json` | Horizons material counts for the `Ctrl+M` box |
+
+## Notes
+
+- Eurocaps is set globally in `EDMCModernOverlay\overlay_client\fonts\preferred_fonts.txt`; recreate that file with `Eurocaps.ttf` if you reinstall the overlay plugin.
+- If nothing appears, press `Ctrl+C` or `Ctrl+M`, or board your ship to see the reminder. Ghosted/doubled text usually means stale `overlay_client` processes are still running.
+- Update `[powerplay] top10_merits` when the leaderboard cutoff moves.
