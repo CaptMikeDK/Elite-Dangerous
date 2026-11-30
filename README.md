@@ -2,7 +2,8 @@
 
 An [EDMarket Connector](https://github.com/EDCD/EDMarketConnector) plugin that draws a live combat tally and a Horizons materials checklist over Elite Dangerous using [EDMCModernOverlay](https://github.com/rubbernuke/EDMCModernOverlay).
 
-![EDCombatTally overlay example](overlay-example.png)
+<img width="333" height="412" alt="image" src="https://github.com/user-attachments/assets/33630eed-248d-48bb-b15e-5cd49c9f8b84" />
+
 
 ## What it shows
 
