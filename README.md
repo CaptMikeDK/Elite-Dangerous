@@ -2,16 +2,24 @@
 
 An [EDMarket Connector](https://github.com/EDCD/EDMarketConnector) plugin that draws a live combat tally and a Horizons materials checklist over Elite Dangerous using [EDMCModernOverlay](https://github.com/rubbernuke/EDMCModernOverlay).
 
-<img width="333" height="412" alt="image" src="https://github.com/user-attachments/assets/33630eed-248d-48bb-b15e-5cd49c9f8b84" />
-
+![EDCombatTally overlay example](overlay-example.png)
 
 ## What it shows
 
 - **Combat tally** — kills, credits earned from bounties and combat bonds, Powerplay merits, and per-hour rates. `Kills`, `Earned` and `Merits` use white text over coloured strips.
-- **Combat rank** — current rank and progress to the next rank, in soft light blue directly above `Kills`.
+- **Combat rank** — current rank and progress to the next rank, in soft light blue directly above `Kills`. The next-rank merits row has its own soft light-blue highlight strip.
 - **Contracts and vouchers** — one line per active massacre faction with kills still needed, plus unsold bounty/bond voucher count and value.
-- **Powerplay** — session merits, cycle merits since the Thursday 07:00 UTC reset, rank, next-rank gap and Li Yong-Rui top-10% distance.
+- **Powerplay** — session merits, cycle merits since the Thursday 07:00 UTC reset, rank, next-rank gap, and distance to the configured top-25% cutoff.
+- **Current-system Powerplay** — `System`, `Power status` and `Merits here` rows. `Power status` compares the system with your pledge (`Reinforce`, `Acquire`, `Enemy` or `Unoccupied`); `Merits here` gives a `+` or `-` merit modifier for that system.
 - **Horizons materials** — a separate centred box listing Raw/Manufactured/Encoded materials below a configurable threshold, with type and unit totals. Rows under 4 units use the soft-red `Kills` colour.
+
+Example Powerplay rows:
+
+```text
+System: Ross 584
+Power status: Reinforce (Li Yong-Rui Stronghold)
+Merits here: + (Defence for Li Yong-Rui)
+```
 
 Both overlays start hidden. Boarding a ship briefly shows a centre box with the two hotkeys.
 
@@ -69,10 +77,10 @@ line_height = 18
 padding = 8
 
 [powerplay]
-top10_merits = 951695
+top25_merits = 0
 ```
 
-Your active file uses tally `opacity = 30` / `text_opacity = 70`, materials `opacity = 70` / `text_opacity = 50` / `low_threshold = 20`, and `[box] text_opacity = 50`. `opacity` is the panel's black background alpha; `text_opacity` sets the text alpha for that overlay. Legacy `[hotkey]` and `[box]` values remain fallbacks for the tally.
+Your active file uses tally `opacity = 30` / `text_opacity = 70`, materials `opacity = 70` / `text_opacity = 50` / `low_threshold = 20`, and `[box] text_opacity = 50`. `opacity` is the panel's black background alpha; `text_opacity` sets the text alpha for that overlay. Set `[powerplay] top25_merits` to your top-25% cutoff to show the `Top25` line; `0` hides it. Legacy `[hotkey]` and `[box]` values remain fallbacks for the tally.
 
 ## Session rules
 
@@ -97,4 +105,5 @@ Files live beside `load.py`:
 
 - Eurocaps is set globally in `EDMCModernOverlay\overlay_client\fonts\preferred_fonts.txt`; recreate that file with `Eurocaps.ttf` if you reinstall the overlay plugin.
 - If nothing appears, press `Ctrl+C` or `Ctrl+M`, or board your ship to see the reminder. Ghosted/doubled text usually means stale `overlay_client` processes are still running.
-- Update `[powerplay] top10_merits` when the leaderboard cutoff moves.
+- `Merits here` is an estimate from your pledged power and the current system's Powerplay state, not a running total of merits earned there: friendly systems are reinforcements (usually `-`), systems you are acquiring are `+`, enemy systems are `-` because merit activities there do not benefit you, and net undermining flips a friendly system to `+` via the defence bonus. `+ethos` appears for powers whose Combat ethos also gives a +50% bounty bonus; Li Yong-Rui uses Finance, so his systems do not get it.
+- Update `[powerplay] top25_merits` when the leaderboard cutoff moves.
